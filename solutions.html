@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Solutions — Zora Hyperzen Innovation</title>
+  <meta name="description" content="Explore Zora Hyperzen Innovation's enterprise-grade AI solutions: from autonomous AI Agents and Copilots to Predictive Analytics, Voice AI, and Computer Vision." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader" style="position:fixed;inset:0;z-index:99999;background:#f0f4f8;display:flex;align-items:center;justify-content:center;transition:opacity 0.6s ease">
+    <div style="text-align:center">
+      <div style="width:44px;height:44px;border:3px solid rgba(26,90,245,0.15);border-top-color:#1a5af5;border-radius:50%;animation:spin 0.7s linear infinite;margin:0 auto 14px"></div>
+      <p style="font-family:'Space Grotesk',sans-serif;color:#1a5af5;font-size:0.85rem;letter-spacing:0.15em;font-weight:600">HYPERZEN</p>
+    </div>
+    <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress"></div>
+
+  <!-- Grain Overlay -->
+  <div class="grain-overlay"></div>
+
+  <!-- ====== Navigation ====== -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">Hyperzen</a>
+
+      <ul class="nav-center" id="nav-center">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="solutions.html" class="active">AI Solutions</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ====== Subpage Hero ====== -->
+  <header class="subpage-hero">
+    <div class="subpage-hero-glow">
+      <div class="glow glow-1"></div>
+      <div class="glow glow-2"></div>
+    </div>
+    
+    <div class="subpage-hero-content">
+      <span class="section-label">Enterprise Capabilities</span>
+      <h1>Intelligent AI Solutions</h1>
+      <p>Custom AI systems built for modern businesses, designed to automate complex processes, boost operations, and extract predictive value.</p>
+    </div>
+  </header>
+
+  <!-- ====== Solutions Section ====== -->
+  <main class="subpage-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Specific Applications</span>
+        <h2>AI Solutions We Build</h2>
+        <p>Harness the power of tailored artificial intelligence models built securely for high-performing operations.</p>
+      </div>
+
+      <div class="solutions-grid" id="solutions-grid">
+        <!-- Dynamically loaded from data.js -->
+      </div>
+    </div>
+  </main>
+    </div>
+  </main>
+
+  <!-- ====== CTA Section ====== -->
+  <section id="cta">
+    <div class="container">
+      <div class="cta-wrapper reveal-scale">
+        <span class="section-label" style="color:var(--accent)">Let's Build Together</span>
+        <h2>Ready to Build Something<br/>Extraordinary?</h2>
+        <p>Let's transform your vision into a scalable, high-performance digital product that drives real business growth.</p>
+        <div class="hero-buttons">
+          <a href="javascript:void(0)" class="btn-primary start-project-btn">
+            Book Consultation
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Footer ====== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="color:white">Hyperzen</a>
+          <p>A technology-driven innovation company empowering businesses through advanced technology, AI, and creative digital transformation solutions.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="LinkedIn">in</a>
+            <a href="#" aria-label="Twitter">𝕏</a>
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="GitHub">GH</a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">AI Automation</a></li>
+            <li><a href="solutions.html">AI Solutions</a></li>
+            <li><a href="services.html">Web Application</a></li>
+            <li><a href="services.html">Mobile Development</a></li>
+            <li><a href="services.html">SEO & AI Visibility</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="about.html#values">Core Values</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="index.html#about">Why HyperZen</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="mailto:zorahyperzen@gmail.com">zorahyperzen@gmail.com</a></li>
+            <li><a href="javascript:void(0)" class="start-project-btn">Get Started</a></li>
+            <li><a href="javascript:void(0)" class="start-project-btn">Book Consultation</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Zora Hyperzen Innovation Pvt Ltd. All rights reserved.</p>
+        <p>Engineered with precision ⚡</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====== Start Project Modal ====== -->
+  <div class="project-modal-overlay" id="project-modal">
+    <div class="project-modal">
+      <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      
+      <div class="modal-content-wrapper">
+        <div class="modal-form-header">
+          <span class="section-label">Start Your Journey</span>
+          <h2>Let's Build Something Great</h2>
+          <p>Fill out the form below, and our engineering team will get back to you within 24 hours.</p>
+        </div>
+
+        <form id="project-start-form" action="https://api.web3forms.com/submit" method="POST">
+          <!-- Web3Forms Configuration Options -->
+          <input type="hidden" name="access_key" value="40a122eb-a6cc-45cf-910f-3a833c2bd0c3">
+          <input type="hidden" name="subject" value="New Project Request — Zora Hyperzen">
+          <input type="hidden" name="from_name" value="Zora Hyperzen Innovation">
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="form-name">Full Name *</label>
+              <input type="text" id="form-name" name="name" required placeholder="John Doe">
+            </div>
+
+            <div class="form-group">
+              <label for="form-email">Email Address *</label>
+              <input type="email" id="form-email" name="email" required placeholder="john@example.com">
+            </div>
+            
+            <div class="form-group full-width">
+              <label for="form-company">Company Name</label>
+              <input type="text" id="form-company" name="company" placeholder="Acme Corp (Optional)">
+            </div>
+
+            <div class="form-group full-width">
+              <label>Services Needed *</label>
+              <div class="service-chips">
+                <div class="service-chip" data-value="Web Development">Web Application</div>
+                <div class="service-chip" data-value="AI Automation">AI & Automation</div>
+                <div class="service-chip" data-value="SaaS Product">SaaS Products</div>
+                <div class="service-chip" data-value="UI/UX Design">UI/UX Design</div>
+                <div class="service-chip" data-value="Machine Learning">Machine Learning</div>
+                <div class="service-chip" data-value="Digital Marketing">Digital Marketing</div>
+              </div>
+              <input type="hidden" id="form-services" name="services" required value="">
+            </div>
+
+            <div class="form-group full-width">
+              <label>Project Budget *</label>
+              <div class="budget-options">
+                <label class="budget-option">
+                  <input type="radio" name="budget" value="Under $5k" checked>
+                  <span>Under $5K</span>
+                </label>
+                <label class="budget-option">
+                  <input type="radio" name="budget" value="$5k - $15k">
+                  <span>$5K - $15K</span>
+                </label>
+                <label class="budget-option">
+                  <input type="radio" name="budget" value="$15k - $50k">
+                  <span>$15K - $50K</span>
+                </label>
+                <label class="budget-option">
+                  <input type="radio" name="budget" value="$50k+">
+                  <span>$50K+</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="form-message">Project Details *</label>
+              <textarea id="form-message" name="message" required rows="4" placeholder="Describe your project, objectives, required features, and any details that can help us understand your vision..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary form-submit-btn">
+            Send Inquiry
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </form>
+        
+        <div class="form-success-state" id="form-success-card" style="display: none;">
+          <div class="success-icon">✓</div>
+          <h3>Inquiry Sent Successfully!</h3>
+          <p>Thank you for reaching out to Zora Hyperzen Innovation. Our tech experts are reviewing your requirements and will contact you via email within 24 hours to schedule a discovery call.</p>
+          <button class="btn-primary success-close-btn" id="success-close">Back to Site</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== Scripts ====== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="data.js"></script>
+  <script>
+    (function() {
+      const grid = document.getElementById('solutions-grid');
+      
+      function render(db) {
+        if (!grid || !db || !db.solutions) return;
+        
+        grid.innerHTML = db.solutions.map((sol, index) => {
+          const latencyText = sol.latency || 'N/A';
+          const successText = sol.metric || '100%';
+          const successLabel = sol.metricLabel || 'SUCCESS';
+          const statusText = sol.status || 'ACTIVE';
+          const iconContent = sol.icon || '🚀';
+
+          const featuresHtml = sol.features && Array.isArray(sol.features)
+            ? sol.features.map(f => `<li>${f}</li>`).join('')
+            : '';
+
+          return `
+            <div class="solution-card reveal stagger-${(index % 8) + 1}">
+              <div class="solution-card-header">
+                <div class="solution-card-icon">${iconContent}</div>
+                <h3>${sol.title}</h3>
+              </div>
+              <div class="tech-console">
+                <div class="console-item"><span class="console-label">LATENCY</span><span class="console-val">${latencyText}</span></div>
+                <div class="console-item"><span class="console-label">${successLabel}</span><span class="console-val">${successText}</span></div>
+                <div class="console-status"><span class="tech-indicator"></span> ${statusText}</div>
+              </div>
+              <p>${sol.description}</p>
+              <ul class="solution-features-list">
+                ${featuresHtml}
+              </ul>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 1. Initial Render from Local Cache (Instant Load)
+      render(HyperzenDB.getData());
+
+      // 2. Cloud revalidation in the background
+      HyperzenDB.syncCloud((cloudDb) => {
+        render(cloudDb);
+      });
+    })();
+  </script>
+  <script src="scene.js"></script>
+  <script src="main.js"></script>
+
+</body>
+</html>

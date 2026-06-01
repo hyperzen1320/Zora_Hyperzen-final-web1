@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Console — Zora Hyperzen Innovation</title>
+  <meta name="description" content="Hyperzen global dynamic content management dashboard console." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>" />
+
+  <style>
+    /* Sleek Admin Dark Theme overrides & specific components */
+    :root {
+      --admin-bg: #06060c;
+      --admin-surface: rgba(18, 18, 30, 0.7);
+      --admin-surface-light: rgba(30, 30, 45, 0.85);
+      --admin-border: rgba(255, 255, 255, 0.08);
+      --admin-border-focus: var(--accent);
+      --admin-text: #f0f4f8;
+      --admin-text-muted: #8b8ea9;
+    }
+
+    body.admin-mode {
+      background: var(--admin-bg) !important;
+      color: var(--admin-text) !important;
+      cursor: auto !important;
+    }
+
+    /* WebGL Canvas background in Admin */
+    #admin-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    /* Admin Container */
+    .admin-wrapper {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* --- Authentication Gateway --- */
+    .login-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      background: var(--admin-surface);
+      border: 1px solid var(--admin-border);
+      border-radius: 24px;
+      padding: 50px 40px;
+      width: 100%;
+      max-width: 460px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+      text-align: center;
+      transition: transform 0.4s var(--ease-out);
+    }
+
+    .login-card:hover {
+      border-color: rgba(26, 90, 245, 0.3);
+      box-shadow: 0 24px 64px rgba(26, 90, 245, 0.1);
+    }
+
+    .login-logo {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .login-subtitle {
+      color: var(--admin-text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 35px;
+    }
+
+    .login-group {
+      text-align: left;
+      margin-bottom: 22px;
+    }
+
+    .login-group label {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--admin-text);
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .login-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--admin-border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      color: var(--admin-text);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+
+    .login-input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--admin-border-focus);
+      box-shadow: 0 0 15px rgba(26, 90, 245, 0.25);
+    }
+
+    .login-btn {
+      width: 100%;
+      margin-top: 15px;
+      padding: 15px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .login-error {
+      color: #ff6b6b;
+      font-size: 0.9rem;
+      margin-top: 15px;
+      display: none;
+      font-family: var(--font-heading);
+    }
+
+    /* --- Dashboard Core UI --- */
+    .dashboard-container {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+    }
+
+    /* Navbar override in Admin */
+    .admin-navbar {
+      height: 90px;
+      background: rgba(10, 10, 20, 0.8);
+      border-bottom: 1px solid var(--admin-border);
+      backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      padding: 0 40px;
+      justify-content: space-between;
+    }
+
+    .admin-logo-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-logo-block h2 {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--admin-text);
+    }
+
+    .admin-logo-block span {
+      background: var(--gradient-accent);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      font-family: var(--font-heading);
+      padding: 4px 8px;
+      border-radius: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .admin-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Layout Panel Split */
+    .dashboard-layout {
+      flex: 1;
+      display: flex;
+    }
+
+    /* Sidebar Navigation */
+    .dashboard-sidebar {
+      width: 280px;
+      background: rgba(10, 10, 20, 0.4);
+      border-right: 1px solid var(--admin-border);
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sidebar-tab {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      color: var(--admin-text-muted);
+      font-family: var(--font-heading);
+      font-weight: 500;
+      font-size: 0.95rem;
+      background: transparent;
+      border: 1px solid transparent;
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-out);
+    }
+
+    .sidebar-tab:hover {
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--admin-text);
+    }
+
+    .sidebar-tab.active {
+      background: rgba(26, 90, 245, 0.08);
+      border-color: rgba(26, 90, 245, 0.2);
+      color: var(--accent-light);
+      box-shadow: 0 4px 20px rgba(26, 90, 245, 0.05);
+    }
+
+    /* Main Console Body */
+    .dashboard-body {
+      flex: 1;
+      padding: 50px;
+      overflow-y: auto;
+      height: calc(100vh - 90px);
+    }
+
+    .dashboard-pane {
+      display: none;
+    }
+
+    .dashboard-pane.active {
+      display: block;
+      animation: fadeIn 0.4s var(--ease-out);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pane-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .pane-header-left h3 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--admin-text);
+      margin-bottom: 6px;
+    }
+
+    .pane-header-left p {
+      color: var(--admin-text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* High Tech CMS elements */
+    .cms-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .cms-item-card {
+      background: var(--admin-surface);
+      border: 1px solid var(--admin-border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 200px;
+      transition: all 0.3s ease;
+    }
+
+    .cms-item-card:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      background: var(--admin-surface-light);
+      transform: translateY(-4px);
+    }
+
+    .cms-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .cms-item-tag {
+      font-size: 0.75rem;
+      font-family: var(--font-heading);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 4px 8px;
+      border-radius: 6px;
+      color: var(--admin-text-muted);
+    }
+
+    .cms-item-header h4 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--admin-text);
+      margin-top: 4px;
+    }
+
+    .cms-item-body {
+      color: var(--admin-text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .cms-item-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      border-top: 1px solid var(--admin-border);
+      padding-top: 16px;
+    }
+
+    /* Action Buttons in Console */
+    .cms-btn {
+      padding: 8px 16px;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .cms-btn-edit {
+      background: rgba(0, 180, 255, 0.08);
+      border: 1px solid rgba(0, 180, 255, 0.2);
+      color: #00b4ff;
+    }
+
+    .cms-btn-edit:hover {
+      background: rgba(0, 180, 255, 0.16);
+      box-shadow: 0 0 10px rgba(0, 180, 255, 0.2);
+    }
+
+    .cms-btn-delete {
+      background: rgba(255, 107, 107, 0.08);
+      border: 1px solid rgba(255, 107, 107, 0.2);
+      color: #ff6b6b;
+    }
+
+    .cms-btn-delete:hover {
+      background: rgba(255, 107, 107, 0.16);
+      box-shadow: 0 0 10px rgba(255, 107, 107, 0.2);
+    }
+
+    .cms-btn-add-giant {
+      border: 2px dashed rgba(26, 90, 245, 0.3);
+      border-radius: 16px;
+      background: rgba(26, 90, 245, 0.02);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-light);
+      padding: 40px;
+      text-align: center;
+      cursor: pointer;
+      min-height: 200px;
+      transition: all 0.3s ease;
+    }
+
+    .cms-btn-add-giant:hover {
+      background: rgba(26, 90, 245, 0.05);
+      border-color: var(--accent);
+      color: var(--admin-text);
+      transform: translateY(-4px);
+    }
+
+    .cms-btn-add-giant .plus-icon {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+
+    .cms-btn-add-giant span {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    /* Modal / Form Overlay */
+    .editor-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 4, 8, 0.8);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .editor-overlay.open {
+      display: flex;
+    }
+
+    .editor-modal {
+      background: #0f0f1c;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+      animation: modalSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalSlide {
+      from { opacity: 0; transform: scale(0.95) translateY(15px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .editor-modal-header {
+      padding: 25px 35px;
+      border-bottom: 1px solid var(--admin-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .editor-modal-header h4 {
+      font-size: 1.35rem;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--admin-text);
+    }
+
+    .editor-modal-close {
+      background: transparent;
+      border: none;
+      color: var(--admin-text-muted);
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .editor-modal-close:hover {
+      color: var(--admin-text);
+    }
+
+    .editor-form {
+      padding: 35px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .form-group-full {
+      margin-bottom: 24px;
+    }
+
+    .form-group-full label, .form-grid-2 label {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--admin-text-muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .form-control {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--admin-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: var(--admin-text);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--accent);
+      box-shadow: 0 0 10px rgba(26, 90, 245, 0.15);
+    }
+
+    select.form-control {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%238b8ea9' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+    }
+
+    .editor-modal-footer {
+      padding: 25px 35px;
+      border-top: 1px solid var(--admin-border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 16px;
+    }
+
+    /* System Telemetry Sync Popup */
+    .sync-toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: rgba(10, 10, 20, 0.9);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 24px;
+      color: var(--admin-text);
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      box-shadow: 0 15px 30px rgba(26, 90, 245, 0.2);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .sync-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .sync-toast .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      animation: pulse-soft 1s ease infinite;
+    }
+
+    /* Style the system maintain section */
+    .maintain-box {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.01);
+      max-width: 600px;
+    }
+
+    .cloud-status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: var(--font-heading);
+    }
+
+    .cloud-status-badge.active {
+      background: rgba(46, 204, 113, 0.1);
+      border: 1px solid rgba(46, 204, 113, 0.3);
+      color: #2ecc71;
+    }
+
+    .cloud-status-badge.inactive {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--admin-text-muted);
+    }
+  </style>
+</head>
+<body class="admin-mode">
+
+  <!-- Full Screen Canvas Fallback Reused in Admin -->
+  <canvas id="admin-canvas"></canvas>
+
+  <div class="admin-wrapper">
+
+    <!-- ====== AUTHENTICATION GATEWAY ====== -->
+    <div class="login-container" id="auth-gateway">
+      <div class="login-card">
+        <div class="login-logo">Hyperzen</div>
+        <p class="login-subtitle">System Telemetry Control Center</p>
+        
+        <form id="admin-login-form">
+          <div class="login-group">
+            <label for="login-username">Console ID</label>
+            <input type="text" id="login-username" class="login-input" required autocomplete="off" placeholder="Enter Admin Identifier">
+          </div>
+          
+          <div class="login-group">
+            <label for="login-password">Access Code</label>
+            <input type="password" id="login-password" class="login-input" required placeholder="Enter Secret Code">
+          </div>
+          
+          <button type="submit" class="btn-primary login-btn">
+            Decrypt Console
+          </button>
+          
+          <div class="login-error" id="login-error-msg">ACCESS DENIED: INVALID SIGNATURE</div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ====== ADMINISTRATIVE CONTROL DASHBOARD ====== -->
+    <div class="dashboard-container" id="admin-dashboard">
+      
+      <!-- Navbar console -->
+      <nav class="admin-navbar">
+        <div class="admin-logo-block">
+          <h2>Hyperzen Console</h2>
+          <span id="cloud-sync-mode-badge" class="cloud-status-badge inactive">LOCAL STORAGE</span>
+        </div>
+        
+        <div class="admin-actions">
+          <button class="btn-primary" id="btn-publish-global" style="background:var(--accent);border-color:var(--accent);box-shadow: 0 0 15px rgba(26,90,245,0.4)">
+            Save & Publish
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left:4px;vertical-align:middle"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          </button>
+          <button class="btn-secondary" id="btn-logout" style="padding:10px 20px;font-size:0.85rem">
+            Logout
+          </button>
+        </div>
+      </nav>
+
+      <!-- Panel Layout Split -->
+      <div class="dashboard-layout">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="dashboard-sidebar">
+          <button class="sidebar-tab active" data-tab="pane-services">
+            <span>📦</span> Services Suite
+          </button>
+          <button class="sidebar-tab" data-tab="pane-solutions">
+            <span>🤖</span> AI Solutions
+          </button>
+          <button class="sidebar-tab" data-tab="pane-products">
+            <span>🚀</span> Proprietary Products
+          </button>
+          <button class="sidebar-tab" data-tab="pane-events">
+            <span>📅</span> University Events
+          </button>
+          <button class="sidebar-tab" data-tab="pane-system">
+            <span>⚙️</span> Core System
+          </button>
+        </aside>
+
+        <!-- Main Console Body Panels -->
+        <main class="dashboard-body">
+
+          <!-- 1. SERVICES PANEL -->
+          <div class="dashboard-pane active" id="pane-services">
+            <div class="pane-header">
+              <div class="pane-header-left">
+                <h3>Digital Services</h3>
+                <p>Manage the dynamic catalog of core technology services offered to enterprise clients.</p>
+              </div>
+            </div>
+
+            <div class="cms-card-grid" id="grid-services">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- 2. SOLUTIONS PANEL -->
+          <div class="dashboard-pane" id="pane-solutions">
+            <div class="pane-header">
+              <div class="pane-header-left">
+                <h3>AI Solutions</h3>
+                <p>Configure advanced machine learning, autonomous systems, and predictive logic applications.</p>
+              </div>
+            </div>
+
+            <div class="cms-card-grid" id="grid-solutions">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- 3. PRODUCTS PANEL -->
+          <div class="dashboard-pane" id="pane-products">
+            <div class="pane-header">
+              <div class="pane-header-left">
+                <h3>Proprietary Products</h3>
+                <p>Edit custom software platforms and detailed case studies with metric success gauges.</p>
+              </div>
+            </div>
+
+            <div class="cms-card-grid" id="grid-products">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- 4. EVENTS PANEL -->
+          <div class="dashboard-pane" id="pane-events">
+            <div class="pane-header">
+              <div class="pane-header-left">
+                <h3>University Events</h3>
+                <p>Easily add, modify, or schedule student developer panels, hackathons, and innovation seminars dynamically.</p>
+              </div>
+            </div>
+
+            <div class="cms-card-grid" id="grid-events">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- 5. SYSTEM PANEL -->
+          <div class="dashboard-pane" id="pane-system">
+            <div class="pane-header">
+              <div class="pane-header-left">
+                <h3>Core System Status</h3>
+                <p>Perform direct operational checks and structural system telemetry restores.</p>
+              </div>
+            </div>
+
+            <div class="maintain-box">
+              <h4 style="margin-bottom:12px;color:var(--accent-light)">Database Sync Integrity</h4>
+              <p style="color:var(--admin-text-muted);font-size:0.95rem;margin-bottom:24px;line-height:1.6">
+                Zora Hyperzen's dynamic engine relies on an optimized serverless cloud sync layer that connects directly to <strong>jsonbin.io</strong>. In production, edits made here are instantly saved to the secure cloud endpoint and served in real-time to all public visitors globally!
+              </p>
+              
+              <div style="display:flex;gap:14px;flex-wrap:wrap">
+                <button class="btn-primary" id="btn-reset-db" style="background:#ff6b6b;border-color:#ff6b6b;box-shadow:0 0 10px rgba(255,107,107,0.2)">
+                  Restore Default Dataset
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </main>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ====== POPUP INTERACTIVE MODALS FOR EDITING ====== -->
+  <div class="editor-overlay" id="editor-modal-overlay">
+    <div class="editor-modal">
+      <div class="editor-modal-header">
+        <h4 id="modal-editor-title">Edit Configuration</h4>
+        <button class="editor-modal-close" id="btn-close-modal">&times;</button>
+      </div>
+      
+      <div class="editor-form" id="editor-form-container">
+        <!-- Rendered dynamically based on current entity type -->
+      </div>
+      
+      <div class="editor-modal-footer">
+        <button class="btn-secondary" id="btn-cancel-editor" style="padding:10px 20px;font-size:0.9rem">Cancel</button>
+        <button class="btn-primary" id="btn-save-editor" style="padding:10px 20px;font-size:0.9rem">Apply Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== STATUS TOAST TELEMETRY SUCCESS POPUP ====== -->
+  <div class="sync-toast" id="sync-success-toast">
+    <div class="pulse-dot"></div>
+    <span id="toast-message">SYSTEM TELEMETRY SYNCHRONIZED SUCCESSFULLY</span>
+  </div>
+
+  <!-- ====== Scripts ====== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="data.js"></script>
+  <script>
+    /* =========================================================================
+       ADMIN CONTROL CENTER — Logic and Interaction Core
+       ========================================================================= */
+
+    // Reusable WebGL Spheres Background
+    (function initAdminBackground() {
+      const canvas = document.getElementById('admin-canvas');
+      if (!canvas) return;
+      const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.z = 25;
+
+      const sphereGeom = new THREE.SphereGeometry(3.5, 64, 64);
+      const sphereMat = new THREE.MeshBasicMaterial({
+        color: 0x1a5af5,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.15
+      });
+      const mesh1 = new THREE.Mesh(sphereGeom, sphereMat);
+      mesh1.position.set(-6, 2, 0);
+      scene.add(mesh1);
+
+      const mesh2 = new THREE.Mesh(new THREE.SphereGeometry(2.5, 48, 48), new THREE.MeshBasicMaterial({
+        color: 0x00b4ff,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.1
+      }));
+      mesh2.position.set(8, -3, -2);
+      scene.add(mesh2);
+
+      function resize() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        renderer.setSize(w, h);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        mesh1.rotation.y += 0.002;
+        mesh1.rotation.x += 0.001;
+        mesh2.rotation.y -= 0.003;
+        renderer.render(scene, camera);
+      }
+      animate();
+    })();
+
+    // Main Control State
+    const AdminCMS = {
+      activeDatabase: null,
+      currentUser: null,
+      currentEditEntity: null,
+      
+      init: async function() {
+        // Authenticate check
+        const storedUser = sessionStorage.getItem("hyperzen_admin");
+        if (storedUser === "logged_in") {
+          await this.revealDashboard();
+        }
+
+        // Bind events
+        this.bindEvents();
+      },
+
+      bindEvents: function() {
+        const self = this;
+
+        // Login
+        const loginForm = document.getElementById('admin-login-form');
+        if (loginForm) {
+          loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const u = document.getElementById('login-username').value;
+            const p = document.getElementById('login-password').value;
+
+            if (u === 'admin' && p === 'hyperzen2026') {
+              sessionStorage.setItem("hyperzen_admin", "logged_in");
+              document.getElementById('login-error-msg').style.display = 'none';
+              await self.revealDashboard();
+            } else {
+              const err = document.getElementById('login-error-msg');
+              err.style.display = 'block';
+              err.classList.add('reveal');
+              setTimeout(() => err.classList.remove('reveal'), 400);
+            }
+          });
+        }
+
+        // Logout
+        document.getElementById('btn-logout').addEventListener('click', () => {
+          sessionStorage.removeItem("hyperzen_admin");
+          window.location.reload();
+        });
+
+        // Tab Switching
+        const tabs = document.querySelectorAll('.sidebar-tab');
+        tabs.forEach(tab => {
+          tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            
+            const paneId = tab.dataset.tab;
+            document.querySelectorAll('.dashboard-pane').forEach(pane => {
+              pane.classList.remove('active');
+            });
+            document.getElementById(paneId).classList.add('active');
+          });
+        });
+
+        // Global Publish button
+        document.getElementById('btn-publish-global').addEventListener('click', async () => {
+          const btn = document.getElementById('btn-publish-global');
+          const originalText = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = `Syncing... <span style="display:inline-block;width:10px;height:10px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.6s linear infinite;vertical-align:middle;margin-left:4px"></span>`;
+          
+          const success = await HyperzenDB.saveData(self.activeDatabase);
+          
+          btn.disabled = false;
+          btn.innerHTML = originalText;
+          
+          if (success) {
+            self.showToast("SYSTEM TELEMETRY SYNCHRONIZED TO CLOUD");
+          } else {
+            self.showToast("LOCAL CACHE WRITTEN (CLOUD DB OFFLINE)");
+          }
+        });
+
+        // Reset Database
+        document.getElementById('btn-reset-db').addEventListener('click', async () => {
+          if (confirm("Are you sure you want to restore the default dataset? This will completely clear all custom edits and restore the original items.")) {
+            const btn = document.getElementById('btn-reset-db');
+            btn.disabled = true;
+            
+            await HyperzenDB.resetToDefault();
+            self.activeDatabase = HyperzenDB.getData();
+            self.renderAllGrids();
+            
+            btn.disabled = false;
+            self.showToast("DATABASE TELEMETRY RESTORED TO INITIAL CORE VALUES");
+          }
+        });
+
+        // Modal Close and Cancel
+        document.getElementById('btn-close-modal').addEventListener('click', () => self.closeModal());
+        document.getElementById('btn-cancel-editor').addEventListener('click', () => self.closeModal());
+
+        // Apply editor changes
+        document.getElementById('btn-save-editor').addEventListener('click', () => self.saveActiveEditor());
+      },
+
+      revealDashboard: async function() {
+        document.getElementById('auth-gateway').style.display = 'none';
+        const dash = document.getElementById('admin-dashboard');
+        dash.style.display = 'flex';
+
+        // Load database using async SWR revalidator if cloud is active
+        const badge = document.getElementById('cloud-sync-mode-badge');
+        if (HYPERZEN_CLOUD_CONFIG.enabled) {
+          badge.textContent = "CLOUD ACTIVE";
+          badge.className = "cloud-status-badge active";
+          this.showToast("LOADING GLOBAL SYNC STATE...");
+        } else {
+          badge.textContent = "LOCAL STORAGE";
+          badge.className = "cloud-status-badge inactive";
+        }
+
+        // First load from fast local storage
+        this.activeDatabase = HyperzenDB.getData();
+        this.renderAllGrids();
+
+        // Revalidate from cloud
+        if (HYPERZEN_CLOUD_CONFIG.enabled) {
+          const self = this;
+          HyperzenDB.syncCloud((cloudDb) => {
+            self.activeDatabase = cloudDb;
+            self.renderAllGrids();
+            self.showToast("CLOUD TELEMETRY LOADED SUCCESSFULY");
+          });
+        }
+      },
+
+      renderAllGrids: function() {
+        this.renderServicesGrid();
+        this.renderSolutionsGrid();
+        this.renderProductsGrid();
+        this.renderEventsGrid();
+      },
+
+      // --- Services CMS Renders ---
+      renderServicesGrid: function() {
+        const grid = document.getElementById('grid-services');
+        if (!grid) return;
+        
+        const services = this.activeDatabase.services || [];
+        let html = '';
+
+        services.forEach((srv, index) => {
+          const numberStr = srv.number || String(index + 1).padStart(2, '0');
+          const detailsCount = srv.details ? srv.details.length : 0;
+          const colorClass = srv.icon || 'blue';
+          
+          html += `
+            <div class="cms-item-card">
+              <div class="cms-item-header">
+                <span class="cms-item-tag" style="text-transform:uppercase">${colorClass} Theme</span>
+                <span style="font-family:var(--font-heading);font-weight:700;color:var(--accent-light)">#${numberStr}</span>
+              </div>
+              <div>
+                <h4>${srv.title}</h4>
+                <div class="cms-item-body">
+                  <p style="margin-bottom:8px">${srv.description.substring(0, 100)}${srv.description.length > 100 ? '...' : ''}</p>
+                  <small style="color:var(--admin-text-muted)">⚡ ${detailsCount} Sub-services configured</small>
+                </div>
+              </div>
+              <div class="cms-item-footer">
+                <button class="cms-btn cms-btn-edit" onclick="AdminCMS.openServiceEditor(${index})">Edit</button>
+                <button class="cms-btn cms-btn-delete" onclick="AdminCMS.deleteService(${index})">Delete</button>
+              </div>
+            </div>
+          `;
+        });
+
+        html += `
+          <div class="cms-btn-add-giant" onclick="AdminCMS.openServiceEditor(null)">
+            <div class="plus-icon">+</div>
+            <span>Add New Service</span>
+          </div>
+        `;
+
+        grid.innerHTML = html;
+      },
+
+      openServiceEditor: function(index) {
+        const isNew = index === null;
+        let srv = {
+          number: String((this.activeDatabase.services || []).length + 1).padStart(2, '0'),
+          icon: 'blue',
+          title: '',
+          description: '',
+          details: [],
+          svg: ''
+        };
+
+        if (!isNew) {
+          srv = { ...this.activeDatabase.services[index] };
+        }
+
+        this.currentEditEntity = { type: 'services', index: index, data: srv };
+        
+        const detailsText = srv.details ? srv.details.join('\n') : '';
+
+        const formHtml = `
+          <div class="form-grid-2">
+            <div class="form-group-full">
+              <label>Service Code / Sequence Number *</label>
+              <input type="text" id="edit-srv-number" class="form-control" value="${srv.number}" required placeholder="e.g. 11">
+            </div>
+            <div class="form-group-full">
+              <label>Accent Color Theme *</label>
+              <select id="edit-srv-icon" class="form-control" required>
+                <option value="blue" ${srv.icon === 'blue' ? 'selected' : ''}>Neon Blue</option>
+                <option value="cyan" ${srv.icon === 'cyan' ? 'selected' : ''}>Neon Cyan</option>
+                <option value="purple" ${srv.icon === 'purple' ? 'selected' : ''}>Neon Purple</option>
+                <option value="green" ${srv.icon === 'green' ? 'selected' : ''}>Neon Green</option>
+                <option value="pink" ${srv.icon === 'pink' ? 'selected' : ''}>Neon Pink</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group-full">
+            <label>Service Title *</label>
+            <input type="text" id="edit-srv-title" class="form-control" value="${srv.title}" required placeholder="e.g. Advanced AI Analytics">
+          </div>
+          <div class="form-group-full">
+            <label>Service Summary / Description *</label>
+            <textarea id="edit-srv-description" class="form-control" rows="3" required placeholder="Describe what this service covers...">${srv.description}</textarea>
+          </div>
+          <div class="form-group-full">
+            <label>Sub-service Bullet Points (One per line) *</label>
+            <textarea id="edit-srv-details" class="form-control" rows="4" required placeholder="e.g.\nPredictive Data Mining\nAlgorithmic Insights\nSaaS Data Sync">${detailsText}</textarea>
+          </div>
+          <div class="form-group-full">
+            <label>Custom Technical SVG Mark (Optional)</label>
+            <textarea id="edit-srv-svg" class="form-control" rows="3" placeholder="Paste custom SVG code here...">${srv.svg || ''}</textarea>
+          </div>
+        `;
+
+        document.getElementById('modal-editor-title').textContent = isNew ? "Deploy New Service Module" : "Configure Service Parameters";
+        document.getElementById('editor-form-container').innerHTML = formHtml;
+        this.openModal();
+      },
+
+      deleteService: function(index) {
+        if (confirm("Are you sure you want to delete this service module?")) {
+          this.activeDatabase.services.splice(index, 1);
+          this.renderServicesGrid();
+          this.showToast("SERVICE MODULE DELETED SUCCESSFULLY");
+        }
+      },
+
+      // --- Solutions CMS Renders ---
+      renderSolutionsGrid: function() {
+        const grid = document.getElementById('grid-solutions');
+        if (!grid) return;
+
+        const solutions = this.activeDatabase.solutions || [];
+        let html = '';
+
+        solutions.forEach((sol, index) => {
+          const latencyText = sol.latency || 'N/A';
+          const successText = sol.metric || 'N/A';
+          const statusText = sol.status || 'ACTIVE';
+          const iconContent = sol.icon || '🤖';
+          
+          html += `
+            <div class="cms-item-card">
+              <div class="cms-item-header">
+                <span class="cms-item-tag" style="text-transform:uppercase">${statusText}</span>
+                <span style="font-size:1.15rem">${iconContent}</span>
+              </div>
+              <div>
+                <h4>${sol.title}</h4>
+                <div class="cms-item-body">
+                  <p style="margin-bottom:8px">${sol.description.substring(0, 100)}${sol.description.length > 100 ? '...' : ''}</p>
+                  <small style="color:var(--admin-text-muted)">⚡ Latency: ${latencyText} | Metric: ${successText}</small>
+                </div>
+              </div>
+              <div class="cms-item-footer">
+                <button class="cms-btn cms-btn-edit" onclick="AdminCMS.openSolutionEditor(${index})">Edit</button>
+                <button class="cms-btn cms-btn-delete" onclick="AdminCMS.deleteSolution(${index})">Delete</button>
+              </div>
+            </div>
+          `;
+        });
+
+        html += `
+          <div class="cms-btn-add-giant" onclick="AdminCMS.openSolutionEditor(null)">
+            <div class="plus-icon">+</div>
+            <span>Add New AI Solution</span>
+          </div>
+        `;
+
+        grid.innerHTML = html;
+      },
+
+      openSolutionEditor: function(index) {
+        const isNew = index === null;
+        let sol = {
+          icon: '🤖',
+          title: '',
+          latency: '2ms',
+          metric: '98%',
+          metricLabel: 'ACCURACY',
+          status: 'ACTIVE',
+          description: '',
+          features: []
+        };
+
+        if (!isNew) {
+          sol = { ...this.activeDatabase.solutions[index] };
+        }
+
+        this.currentEditEntity = { type: 'solutions', index: index, data: sol };
+        
+        const featuresText = sol.features ? sol.features.join('\n') : '';
+
+        const formHtml = `
+          <div class="form-grid-2">
+            <div class="form-group-full">
+              <label>Icon / Emoji *</label>
+              <input type="text" id="edit-sol-icon" class="form-control" value="${sol.icon}" required placeholder="e.g. 🧠">
+            </div>
+            <div class="form-group-full">
+              <label>Telemetry status *</label>
+              <input type="text" id="edit-sol-status" class="form-control" value="${sol.status}" required placeholder="e.g. AUTONOMOUS">
+            </div>
+          </div>
+          <div class="form-group-full">
+            <label>Solution Title *</label>
+            <input type="text" id="edit-sol-title" class="form-control" value="${sol.title}" required placeholder="e.g. LLM Reasoning Model">
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group-full">
+              <label>Telemetry Latency *</label>
+              <input type="text" id="edit-sol-latency" class="form-control" value="${sol.latency}" required placeholder="e.g. 15ms or REAL-TIME">
+            </div>
+            <div class="form-group-full">
+              <label>Metric Display (Success/Indexed) *</label>
+              <input type="text" id="edit-sol-metric" class="form-control" value="${sol.metric}" required placeholder="e.g. 99.4% or 10M+">
+            </div>
+          </div>
+          <div class="form-group-full">
+            <label>Metric Description Label *</label>
+            <input type="text" id="edit-sol-metriclabel" class="form-control" value="${sol.metricLabel || 'SUCCESS'}" required placeholder="e.g. RESOLUTION or UPTIME">
+          </div>
+          <div class="form-group-full">
+            <label>Detailed Summary *</label>
+            <textarea id="edit-sol-description" class="form-control" rows="3" required placeholder="Describe what this AI Solution solves...">${sol.description}</textarea>
+          </div>
+          <div class="form-group-full">
+            <label>Technical Capabilities (One per line) *</label>
+            <textarea id="edit-sol-features" class="form-control" rows="4" required placeholder="e.g.\nDomain Customization\nRetrieval Anchoring\nAPI Endpoints Synced">${featuresText}</textarea>
+          </div>
+        `;
+
+        document.getElementById('modal-editor-title').textContent = isNew ? "Deploy AI Solution Module" : "Configure AI Model parameters";
+        document.getElementById('editor-form-container').innerHTML = formHtml;
+        this.openModal();
+      },
+
+      deleteSolution: function(index) {
+        if (confirm("Are you sure you want to delete this solution module?")) {
+          this.activeDatabase.solutions.splice(index, 1);
+          this.renderSolutionsGrid();
+          this.showToast("AI SOLUTION REMOVED");
+        }
+      },
+
+      // --- Products CMS Renders ---
+      renderProductsGrid: function() {
+        const grid = document.getElementById('grid-products');
+        if (!grid) return;
+
+        const products = this.activeDatabase.products || [];
+        let html = '';
+
+        products.forEach((prd, index) => {
+          const tag = prd.tag || 'SaaS';
+          const detailsText = prd.metricLabel1 || 'Gauge';
+          
+          html += `
+            <div class="cms-item-card">
+              <div class="cms-item-header">
+                <span class="cms-item-tag" style="text-transform:uppercase">${tag}</span>
+                <span style="font-family:var(--font-heading);font-weight:700;color:var(--accent-light)">#${index+1}</span>
+              </div>
+              <div>
+                <h4>${prd.title}</h4>
+                <div class="cms-item-body">
+                  <p style="margin-bottom:8px">${prd.description.substring(0, 100)}${prd.description.length > 100 ? '...' : ''}</p>
+                  <small style="color:var(--admin-text-muted)">📈 Metrics: ${prd.metricVal1} (${detailsText}) | ${prd.metricVal2}</small>
+                </div>
+              </div>
+              <div class="cms-item-footer">
+                <button class="cms-btn cms-btn-edit" onclick="AdminCMS.openProductEditor(${index})">Edit</button>
+                <button class="cms-btn cms-btn-delete" onclick="AdminCMS.deleteProduct(${index})">Delete</button>
+              </div>
+            </div>
+          `;
+        });
+
+        html += `
+          <div class="cms-btn-add-giant" onclick="AdminCMS.openProductEditor(null)">
+            <div class="plus-icon">+</div>
+            <span>Add New Product</span>
+          </div>
+        `;
+
+        grid.innerHTML = html;
+      },
+
+      openProductEditor: function(index) {
+        const isNew = index === null;
+        let prd = {
+          tag: 'SaaS Platform',
+          title: '',
+          description: '',
+          metricVal1: '80%',
+          metricLabel1: 'Performance Boost',
+          metricPct1: 80,
+          metricVal2: '50%',
+          metricLabel2: 'Efficiency Saved',
+          metricPct2: 50
+        };
+
+        if (!isNew) {
+          prd = { ...this.activeDatabase.products[index] };
+        }
+
+        this.currentEditEntity = { type: 'products', index: index, data: prd };
+
+        const formHtml = `
+          <div class="form-group-full">
+            <label>Product Tag Category *</label>
+            <input type="text" id="edit-prd-tag" class="form-control" value="${prd.tag}" required placeholder="e.g. Sales Automation">
+          </div>
+          <div class="form-group-full">
+            <label>Product Title *</label>
+            <input type="text" id="edit-prd-title" class="form-control" value="${prd.title}" required placeholder="e.g. Smart ERP System">
+          </div>
+          <div class="form-group-full">
+            <label>Detailed System Overview *</label>
+            <textarea id="edit-prd-description" class="form-control" rows="3" required placeholder="Describe what this SaaS product accomplishes...">${prd.description}</textarea>
+          </div>
+          
+          <h5 style="color:var(--accent-light);font-family:var(--font-heading);margin-top:20px;margin-bottom:15px">Primary Telemetry Metric</h5>
+          <div class="form-grid-2">
+            <div class="form-group-full">
+              <label>Metric Value Label *</label>
+              <input type="text" id="edit-prd-mval1" class="form-control" value="${prd.metricVal1}" required placeholder="e.g. 95% or 3x">
+            </div>
+            <div class="form-group-full">
+              <label>Metric Target Description *</label>
+              <input type="text" id="edit-prd-mlbl1" class="form-control" value="${prd.metricLabel1}" required placeholder="e.g. Speed Acceleration">
+            </div>
+          </div>
+          <div class="form-group-full">
+            <label>Telemetry gauge fill width (0 - 100)% *</label>
+            <input type="number" id="edit-prd-mpct1" class="form-control" min="0" max="100" value="${prd.metricPct1}" required>
+          </div>
+
+          <h5 style="color:var(--accent-light);font-family:var(--font-heading);margin-top:20px;margin-bottom:15px">Secondary Telemetry Metric</h5>
+          <div class="form-grid-2">
+            <div class="form-group-full">
+              <label>Metric Value Label *</label>
+              <input type="text" id="edit-prd-mval2" class="form-control" value="${prd.metricVal2}" required placeholder="e.g. 40% or $10k">
+            </div>
+            <div class="form-group-full">
+              <label>Metric Target Description *</label>
+              <input type="text" id="edit-prd-mlbl2" class="form-control" value="${prd.metricLabel2}" required placeholder="e.g. Productivity Increase">
+            </div>
+          </div>
+          <div class="form-group-full">
+            <label>Telemetry gauge fill width (0 - 100)% *</label>
+            <input type="number" id="edit-prd-mpct2" class="form-control" min="0" max="100" value="${prd.metricPct2}" required>
+          </div>
+        `;
+
+        document.getElementById('modal-editor-title').textContent = isNew ? "Deploy Proprietary Product System" : "Configure Product Matrix Fields";
+        document.getElementById('editor-form-container').innerHTML = formHtml;
+        this.openModal();
+      },
+
+      deleteProduct: function(index) {
+        if (confirm("Are you sure you want to delete this product case study?")) {
+          this.activeDatabase.products.splice(index, 1);
+          this.renderProductsGrid();
+          this.showToast("PRODUCT REMOVED");
+        }
+      },
+
+      // --- Events CMS Renders ---
+      renderEventsGrid: function() {
+        const grid = document.getElementById('grid-events');
+        if (!grid) return;
+
+        const events = this.activeDatabase.events || [];
+        let html = '';
+
+        events.forEach((evt, index) => {
+          const dateStr = evt.date || 'N/A';
+          const location = evt.location || 'Main Auditorium';
+          
+          html += `
+            <div class="cms-item-card">
+              <div class="cms-item-header">
+                <span class="cms-item-tag" style="text-transform:uppercase">📅 ${dateStr}</span>
+                <span style="font-size:0.8rem;color:var(--admin-text-muted)">📍 ${location}</span>
+              </div>
+              <div>
+                <h4>${evt.title}</h4>
+                <div class="cms-item-body">
+                  <p style="margin-bottom:8px">${evt.description.substring(0, 100)}${evt.description.length > 100 ? '...' : ''}</p>
+                  <small style="color:var(--admin-text-muted)">⏰ Session starts: ${evt.time || '10:00 AM'}</small>
+                </div>
+              </div>
+              <div class="cms-item-footer">
+                <button class="cms-btn cms-btn-edit" onclick="AdminCMS.openEventEditor(${index})">Edit</button>
+                <button class="cms-btn cms-btn-delete" onclick="AdminCMS.deleteEvent(${index})">Delete</button>
+              </div>
+            </div>
+          `;
+        });
+
+        html += `
+          <div class="cms-btn-add-giant" onclick="AdminCMS.openEventEditor(null)">
+            <div class="plus-icon">+</div>
+            <span>Schedule Campus Event</span>
+          </div>
+        `;
+
+        grid.innerHTML = html;
+      },
+
+      openEventEditor: function(index) {
+        const isNew = index === null;
+        let evt = {
+          title: '',
+          date: '2026-06-15',
+          time: '10:00 AM',
+          location: 'Main Campus Auditorium',
+          description: ''
+        };
+
+        if (!isNew) {
+          evt = { ...this.activeDatabase.events[index] };
+        }
+
+        this.currentEditEntity = { type: 'events', index: index, data: evt };
+
+        const formHtml = `
+          <div class="form-group-full">
+            <label>Event / Seminar Title *</label>
+            <input type="text" id="edit-evt-title" class="form-control" value="${evt.title}" required placeholder="e.g. Next-Gen Student AI Hackathon">
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group-full">
+              <label>Activation Date *</label>
+              <input type="date" id="edit-evt-date" class="form-control" value="${evt.date}" required>
+            </div>
+            <div class="form-group-full">
+              <label>Activation Time *</label>
+              <input type="text" id="edit-evt-time" class="form-control" value="${evt.time}" required placeholder="e.g. 10:00 AM - 4:00 PM">
+            </div>
+          </div>
+          <div class="form-group-full">
+            <label>Activation Venue / Location *</label>
+            <input type="text" id="edit-evt-location" class="form-control" value="${evt.location}" required placeholder="e.g. Main Science Auditorium">
+          </div>
+          <div class="form-group-full">
+            <label>Session Description & Objectives *</label>
+            <textarea id="edit-evt-description" class="form-control" rows="4" required placeholder="Describe what the university event is about...">${evt.description}</textarea>
+          </div>
+        `;
+
+        document.getElementById('modal-editor-title').textContent = isNew ? "Schedule University Event" : "Configure Event Telemetry";
+        document.getElementById('editor-form-container').innerHTML = formHtml;
+        this.openModal();
+      },
+
+      deleteEvent: function(index) {
+        if (confirm("Are you sure you want to cancel and remove this scheduled university event?")) {
+          this.activeDatabase.events.splice(index, 1);
+          this.renderEventsGrid();
+          this.showToast("CAMPUS ACTIVATION CANCELLED");
+        }
+      },
+
+      openModal: function() {
+        document.getElementById('editor-modal-overlay').classList.add('open');
+      },
+
+      closeModal: function() {
+        document.getElementById('editor-modal-overlay').classList.remove('open');
+        this.currentEditEntity = null;
+      },
+
+      saveActiveEditor: function() {
+        if (!this.currentEditEntity) return;
+
+        const type = this.currentEditEntity.type;
+        const index = this.currentEditEntity.index;
+        const isNew = index === null;
+
+        if (type === 'services') {
+          const title = document.getElementById('edit-srv-title').value.trim();
+          const description = document.getElementById('edit-srv-description').value.trim();
+          const detailsRaw = document.getElementById('edit-srv-details').value.trim();
+          
+          if (!title || !description || !detailsRaw) {
+            alert("Please fill out all required service parameters.");
+            return;
+          }
+
+          const detailsArr = detailsRaw.split('\n').map(d => d.trim()).filter(d => d.length > 0);
+
+          const srvObj = {
+            id: isNew ? 'srv-' + Date.now() : this.currentEditEntity.data.id,
+            number: document.getElementById('edit-srv-number').value.trim(),
+            icon: document.getElementById('edit-srv-icon').value,
+            title: title,
+            description: description,
+            details: detailsArr,
+            svg: document.getElementById('edit-srv-svg').value.trim()
+          };
+
+          if (isNew) {
+            if (!this.activeDatabase.services) this.activeDatabase.services = [];
+            this.activeDatabase.services.push(srvObj);
+          } else {
+            this.activeDatabase.services[index] = srvObj;
+          }
+
+          this.renderServicesGrid();
+          this.showToast("SERVICE TELEMETRY CACHED IN RAM");
+
+        } else if (type === 'solutions') {
+          const title = document.getElementById('edit-sol-title').value.trim();
+          const description = document.getElementById('edit-sol-description').value.trim();
+          const featuresRaw = document.getElementById('edit-sol-features').value.trim();
+
+          if (!title || !description || !featuresRaw) {
+            alert("Please fill out all required solutions fields.");
+            return;
+          }
+
+          const featuresArr = featuresRaw.split('\n').map(f => f.trim()).filter(f => f.length > 0);
+
+          const solObj = {
+            id: isNew ? 'sol-' + Date.now() : this.currentEditEntity.data.id,
+            icon: document.getElementById('edit-sol-icon').value.trim(),
+            title: title,
+            latency: document.getElementById('edit-sol-latency').value.trim(),
+            metric: document.getElementById('edit-sol-metric').value.trim(),
+            metricLabel: document.getElementById('edit-sol-metriclabel').value.trim(),
+            status: document.getElementById('edit-sol-status').value.trim(),
+            description: description,
+            features: featuresArr
+          };
+
+          if (isNew) {
+            if (!this.activeDatabase.solutions) this.activeDatabase.solutions = [];
+            this.activeDatabase.solutions.push(solObj);
+          } else {
+            this.activeDatabase.solutions[index] = solObj;
+          }
+
+          this.renderSolutionsGrid();
+          this.showToast("AI MODEL SPECIFICATIONS CACHED");
+
+        } else if (type === 'products') {
+          const title = document.getElementById('edit-prd-title').value.trim();
+          const description = document.getElementById('edit-prd-description').value.trim();
+
+          if (!title || !description) {
+            alert("Please fill out all required product fields.");
+            return;
+          }
+
+          const prdObj = {
+            id: isNew ? 'prd-' + Date.now() : this.currentEditEntity.data.id,
+            tag: document.getElementById('edit-prd-tag').value.trim(),
+            title: title,
+            description: description,
+            metricVal1: document.getElementById('edit-prd-mval1').value.trim(),
+            metricLabel1: document.getElementById('edit-prd-mlbl1').value.trim(),
+            metricPct1: parseInt(document.getElementById('edit-prd-mpct1').value, 10),
+            metricVal2: document.getElementById('edit-prd-mval2').value.trim(),
+            metricLabel2: document.getElementById('edit-prd-mlbl2').value.trim(),
+            metricPct2: parseInt(document.getElementById('edit-prd-mpct2').value, 10)
+          };
+
+          if (isNew) {
+            if (!this.activeDatabase.products) this.activeDatabase.products = [];
+            this.activeDatabase.products.push(prdObj);
+          } else {
+            this.activeDatabase.products[index] = prdObj;
+          }
+
+          this.renderProductsGrid();
+          this.showToast("PRODUCT METRICS LOADED");
+
+        } else if (type === 'events') {
+          const title = document.getElementById('edit-evt-title').value.trim();
+          const description = document.getElementById('edit-evt-description').value.trim();
+
+          if (!title || !description) {
+            alert("Please fill out all event fields.");
+            return;
+          }
+
+          const evtObj = {
+            id: isNew ? 'evt-' + Date.now() : this.currentEditEntity.data.id,
+            title: title,
+            date: document.getElementById('edit-evt-date').value,
+            time: document.getElementById('edit-evt-time').value.trim(),
+            location: document.getElementById('edit-evt-location').value.trim(),
+            description: description
+          };
+
+          if (isNew) {
+            if (!this.activeDatabase.events) this.activeDatabase.events = [];
+            this.activeDatabase.events.push(evtObj);
+          } else {
+            this.activeDatabase.events[index] = evtObj;
+          }
+
+          this.renderEventsGrid();
+          this.showToast("CAMPUS ACTIVATION CACHED");
+        }
+
+        this.closeModal();
+      },
+
+      showToast: function(message) {
+        const toast = document.getElementById('sync-success-toast');
+        const text = document.getElementById('toast-message');
+        if (toast && text) {
+          text.textContent = message;
+          toast.classList.add('show');
+          setTimeout(() => {
+            toast.classList.remove('show');
+          }, 3500);
+        }
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      AdminCMS.init();
+    });
+  </script>
+
+</body>
+</html>

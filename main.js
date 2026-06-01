@@ -107,24 +107,21 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --- Active Nav Link Tracking ---
-  const sections = document.querySelectorAll('section[id]');
-  const navAnchors = document.querySelectorAll('.nav-center a[href^="#"]');
-
-  function updateActiveNav() {
-    const scrollY = window.scrollY + 200;
-    sections.forEach((section) => {
-      const sectionTop = section.offsetTop;
-      const sectionHeight = section.offsetHeight;
-      const sectionId = section.getAttribute('id');
-      if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-        navAnchors.forEach((a) => a.classList.remove('active'));
-        const active = document.querySelector(`.nav-center a[href="#${sectionId}"]`);
-        if (active) active.classList.add('active');
-      }
-    });
-  }
-
-  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  const navAnchors = document.querySelectorAll('.nav-center a');
+  const currentPath = window.location.pathname.toLowerCase();
+  
+  navAnchors.forEach((a) => {
+    a.classList.remove('active');
+    const href = a.getAttribute('href').toLowerCase();
+    
+    // Check if the current URL ends with the href, handles index.html fallback, local file:// schemes and vercel pretty urls
+    if (currentPath.endsWith('/' + href) || 
+        (currentPath.endsWith('/') && href === 'index.html') ||
+        (currentPath === '' && href === 'index.html') ||
+        (currentPath.includes(href.replace('.html', '')) && href !== 'index.html')) {
+      a.classList.add('active');
+    }
+  });
 
   // --- Scroll Reveal Animations ---
   const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
@@ -217,7 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --- Tilt Effect on Service Cards ---
-  const tiltCards = document.querySelectorAll('.service-card, .showcase-card');
+  const tiltCards = document.querySelectorAll('.service-card, .showcase-card, .solution-card, .product-card, .about-mv-card');
 
   tiltCards.forEach((card) => {
     card.addEventListener('mousemove', (e) => {
@@ -233,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // --- Magnetic Buttons ---
-  const magneticBtns = document.querySelectorAll('.btn-primary, .btn-secondary, .nav-cta-btn');
+  const magneticBtns = document.querySelectorAll('.btn-primary, .btn-secondary, .nav-cta-btn, .success-close-btn');
 
   magneticBtns.forEach((btn) => {
     btn.addEventListener('mousemove', (e) => {
@@ -630,12 +627,68 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Dynamic cursor hovering registration ---
   function registerCursorHovers() {
-    const newHoverTargets = document.querySelectorAll('.modal-close, .service-chip, .budget-option, .success-close-btn, .selector-item');
+    const newHoverTargets = document.querySelectorAll('.modal-close, .service-chip, .budget-option, .success-close-btn, .selector-item, a, button');
     newHoverTargets.forEach((el) => {
       el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
       el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
     });
   }
   setTimeout(registerCursorHovers, 100);
+
+  // --- Easter Egg: Triple Click Logo to open Secret Admin Console ---
+  const logo = document.querySelector('.nav-logo');
+  if (logo) {
+    let clickCount = 0;
+    let clickTimer = null;
+    logo.addEventListener('click', (e) => {
+      clickCount++;
+      if (clickCount === 1) {
+        clickTimer = setTimeout(() => {
+          clickCount = 0;
+        }, 1200);
+      } else if (clickCount === 3) {
+        e.preventDefault();
+        clearTimeout(clickTimer);
+        clickCount = 0;
+        // Redirect secretly!
+        window.location.href = 'hz-control-center-2026.html';
+      }
+    });
+  }
+
+  // --- Footer brand logo click redirect to Secret Admin Console ---
+  const footerLogo = document.querySelector('.footer-brand a');
+  if (footerLogo) {
+    footerLogo.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.location.href = 'hz-control-center-2026.html';
+    });
+  }
+
+  // --- Dynamic Telemetry Sync Rebound Hooks ---
+  document.addEventListener('hyperzen-rebound', () => {
+    // 1. Re-bind mouse card tilts on updated elements
+    const updatedCards = document.querySelectorAll('.service-card, .showcase-card, .solution-card, .product-card, .about-mv-card');
+    updatedCards.forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `translateY(-6px) perspective(600px) rotateX(${y * -6}deg) rotateY(${x * 6}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // 2. Re-bind custom cursor highlights
+    registerCursorHovers();
+
+    // 3. Immediately activate reveals for background-loaded components
+    const dynamicReveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+    dynamicReveals.forEach(el => el.classList.add('visible'));
+    
+    console.log("Hyperzen telemetry rebounds loaded.");
+  });
 
 });
