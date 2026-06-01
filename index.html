@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zora Hyperzen Innovation — Empowering Future Enterprises</title>
+  <meta name="description" content="Zora Hyperzen Innovation delivers cutting-edge web development, AI automation, SaaS products, and digital transformation solutions for startups and enterprises worldwide." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader" style="position:fixed;inset:0;z-index:99999;background:#f0f4f8;display:flex;align-items:center;justify-content:center;transition:opacity 0.6s ease">
+    <div style="text-align:center">
+      <div style="width:44px;height:44px;border:3px solid rgba(26,90,245,0.15);border-top-color:#1a5af5;border-radius:50%;animation:spin 0.7s linear infinite;margin:0 auto 14px"></div>
+      <p style="font-family:'Space Grotesk',sans-serif;color:#1a5af5;font-size:0.85rem;letter-spacing:0.15em;font-weight:600">HYPERZEN</p>
+    </div>
+    <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress"></div>
+
+  <!-- Grain Overlay -->
+  <div class="grain-overlay"></div>
+
+  <!-- Full-page 3D Canvas (placed globally but shown through hero) -->
+
+  <!-- ====== Navigation ====== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#hero" class="nav-logo">Hyperzen</a>
+
+      <ul class="nav-center" id="nav-center">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#why-us">Why Us</a></li>
+      </ul>
+
+      <a href="javascript:void(0)" class="nav-cta-btn start-project-btn">Get Started</a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ====== Hero Section ====== -->
+  <section id="hero">
+    <!-- 3D Canvas — inside hero so it's visible above the gradient bg -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <div class="hero-bg-glow">
+      <div class="glow glow-1"></div>
+      <div class="glow glow-2"></div>
+    </div>
+
+    <!-- LEFT organic curve shape -->
+    <svg class="hero-curve hero-curve-left" viewBox="0 0 220 900" preserveAspectRatio="none" fill="none">
+      <path d="M0,0 L60,0 Q140,150 80,300 Q10,460 100,600 Q160,720 60,900 L0,900 Z" fill="rgba(26,90,245,0.06)"/>
+      <path d="M0,0 L40,0 Q130,180 60,350 Q-10,500 80,650 Q140,770 40,900 L0,900 Z" fill="rgba(26,90,245,0.04)"/>
+      <path d="M60,0 Q140,150 80,300 Q10,460 100,600 Q160,720 60,900" stroke="rgba(255,255,255,0.15)" stroke-width="1.2" fill="none"/>
+    </svg>
+
+    <!-- RIGHT organic curve shape -->
+    <svg class="hero-curve hero-curve-right" viewBox="0 0 220 900" preserveAspectRatio="none" fill="none">
+      <path d="M220,0 L160,0 Q80,150 140,300 Q210,460 120,600 Q60,720 160,900 L220,900 Z" fill="rgba(26,90,245,0.06)"/>
+      <path d="M220,0 L180,0 Q90,180 160,350 Q230,500 140,650 Q80,770 180,900 L220,900 Z" fill="rgba(26,90,245,0.04)"/>
+      <path d="M160,0 Q80,150 140,300 Q210,460 120,600 Q60,720 160,900" stroke="rgba(255,255,255,0.15)" stroke-width="1.2" fill="none"/>
+    </svg>
+
+    <!-- Bottom wave -->
+    <svg class="hero-wave-bottom" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,60 C240,120 480,0 720,60 C960,120 1200,0 1440,60 L1440,120 L0,120 Z" fill="var(--bg-white)"/>
+      <path d="M0,80 C360,20 600,100 900,50 C1100,20 1300,80 1440,60" stroke="rgba(26,90,245,0.08)" stroke-width="1" fill="none"/>
+    </svg>
+
+    <!-- Decorative floating shapes -->
+    <div class="float-shape ring" style="width:180px;height:180px;top:18%;left:12%;opacity:0.25" data-speed="0.15"></div>
+    <div class="float-shape ring" style="width:100px;height:100px;bottom:28%;right:14%;opacity:0.2" data-speed="0.1"></div>
+    <div class="float-shape dot" style="width:10px;height:10px;top:25%;right:28%;opacity:0.4" data-speed="0.2"></div>
+    <div class="float-shape dot" style="width:6px;height:6px;bottom:40%;left:25%;opacity:0.3" data-speed="0.18"></div>
+
+    <div class="hero-content">
+      <div class="hero-anim-1" style="margin-bottom:16px">
+        <span class="section-label">Technology-Driven Innovation</span>
+      </div>
+
+      <h1 class="hero-anim-2">
+        <span class="line">Empowering</span>
+        <span class="line">Future</span>
+        <span class="line"><span class="typing-text">Enterprises</span><span style="display:inline-block;width:3px;height:0.85em;background:var(--accent);margin-left:4px;vertical-align:baseline;animation:pulse-soft 1s step-end infinite"></span></span>
+      </h1>
+
+      <p class="hero-subtitle hero-anim-3">
+        At Hyperzen Innovation, we create intelligent digital systems that drive hyper-efficiency and seamless automation for tomorrow's businesses.
+      </p>
+
+      <div class="hero-buttons hero-anim-4">
+        <a href="javascript:void(0)" class="btn-primary start-project-btn">
+          Start Your Project
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#services" class="btn-secondary">
+          Explore Services
+        </a>
+      </div>
+    </div>
+
+    <div class="scroll-hint hero-anim-4">
+      <div class="line-anim"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ====== About Section ====== -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual reveal-left">
+          <div class="big-number">ZH</div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-number" data-count="50" data-suffix="+">0</span>
+              <span class="stat-label">Projects Delivered</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" data-count="8" data-suffix="+">0</span>
+              <span class="stat-label">Service Verticals</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" data-count="9">0</span>
+              <span class="stat-label">Industry Sectors</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" data-count="99" data-suffix="%">0</span>
+              <span class="stat-label">Client Satisfaction</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-text reveal-right">
+          <span class="section-label">About Us</span>
+          <h2>Empowering Businesses Through Advanced Technology</h2>
+          <p>
+            Zora Hyperzen Innovation Pvt Ltd is a technology-driven organization focused on delivering innovative digital solutions. We combine advanced technologies with creativity to build scalable, high-performance, and future-ready digital products for startups, businesses, and enterprises.
+          </p>
+
+          <div class="vm-cards">
+            <div class="vm-card">
+              <h4>🔭 Vision Statement</h4>
+              <p>To become a globally recognized innovation company that empowers businesses through advanced technology, artificial intelligence, and creative digital transformation solutions.</p>
+            </div>
+            <div class="vm-card">
+              <h4>🎯 Mission Statement</h4>
+              <p>Deliver high-quality, scalable digital products. Simplify business operations using AI and automation. Help brands establish a strong digital presence with innovative and affordable solutions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating shapes for parallax depth -->
+    <div class="float-shape ring" style="width:140px;height:140px;top:10%;right:5%;opacity:0.2" data-speed="0.12"></div>
+    <div class="float-shape dot" style="width:10px;height:10px;bottom:20%;left:8%;opacity:0.3" data-speed="0.2"></div>
+  </section>
+
+  <!-- ====== Core Values Section ====== -->
+  <section id="values">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Our DNA</span>
+        <h2>Core Values</h2>
+        <p>The principles that drive everything we build and every relationship we nurture.</p>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card reveal stagger-1">
+          <div class="value-icon">💡</div>
+          <h3>Innovation</h3>
+          <p>Continuously exploring new technologies and creative ideas to stay ahead.</p>
+        </div>
+        <div class="value-card reveal stagger-2">
+          <div class="value-icon">🤝</div>
+          <h3>Integrity</h3>
+          <p>Maintaining transparency and professionalism in every interaction.</p>
+        </div>
+        <div class="value-card reveal stagger-3">
+          <div class="value-icon">🏆</div>
+          <h3>Excellence</h3>
+          <p>Delivering premium-quality solutions and unmatched satisfaction.</p>
+        </div>
+        <div class="value-card reveal stagger-4">
+          <div class="value-icon">❤️</div>
+          <h3>Customer-Centric</h3>
+          <p>Prioritizing client success and building long-term relationships.</p>
+        </div>
+        <div class="value-card reveal stagger-5">
+          <div class="value-icon">🎨</div>
+          <h3>Creativity</h3>
+          <p>Combining design thinking with advanced technology for breakthroughs.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="float-shape ring" style="width:200px;height:200px;bottom:5%;left:3%;opacity:0.15" data-speed="0.1"></div>
+  </section>
+
+  <!-- ====== Services Section ====== -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">What We Do</span>
+        <h2>Our Services</h2>
+        <p>End-to-end digital transformation services engineered to drive innovation and accelerate growth.</p>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service-card reveal stagger-1">
+          <span class="service-number">01</span>
+          <div class="service-icon blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a5af5" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Web Application Development</h3>
+          <p>High-performance, future-ready digital platforms with strategic design thinking.</p>
+          <ul class="service-details">
+            <li>Custom responsive websites & enterprise software</li>
+            <li>Interactive data-driven dashboards</li>
+            <li>Secure, scalable e-commerce platforms</li>
+          </ul>
+        </div>
+
+        <div class="service-card reveal stagger-2">
+          <span class="service-number">02</span>
+          <div class="service-icon cyan">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00b4ff" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          </div>
+          <h3>AI Automation Solutions</h3>
+          <p>Intelligent systems that reduce friction and simplify day-to-day operations.</p>
+          <ul class="service-details">
+            <li>Conversational AI chatbots (24/7 support)</li>
+            <li>End-to-end workflow automation</li>
+            <li>Smart administrative business systems</li>
+          </ul>
+        </div>
+
+        <div class="service-card reveal stagger-3">
+          <span class="service-number">03</span>
+          <div class="service-icon purple">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7c5ce7" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          </div>
+          <h3>SaaS Product Development</h3>
+          <p>Cloud-based applications with agile delivery and scalable multi-tenant architecture.</p>
+          <ul class="service-details">
+            <li>Complete cloud-native SaaS architecture</li>
+            <li>Role-based access & subscription billing</li>
+            <li>Rapid startup MVP builds</li>
+          </ul>
+        </div>
+
+        <div class="service-card reveal stagger-4">
+          <span class="service-number">04</span>
+          <div class="service-icon green">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00c864" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Machine Learning & AI</h3>
+          <p>Advanced data models that unlock predictive capabilities and deep business intelligence.</p>
+          <ul class="service-details">
+            <li>Predictive analytics engines</li>
+            <li>NLP & sentiment analysis systems</li>
+            <li>Personalized recommendation engines</li>
+          </ul>
+        </div>
+
+        <div class="service-card reveal stagger-5">
+          <span class="service-number">05</span>
+          <div class="service-icon pink">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff6b6b" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+          </div>
+          <h3>Graphics & Branding</h3>
+          <p>Cohesive, high-fidelity brand identities reflecting a modern, tech-forward aesthetic.</p>
+          <ul class="service-details">
+            <li>Logo design & corporate identity kits</li>
+            <li>UI/UX wireframes & prototyping</li>
+            <li>Typography & visual guidelines</li>
+          </ul>
+        </div>
+
+        <div class="service-card reveal stagger-6">
+          <span class="service-number">06</span>
+          <div class="service-icon cyan">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00b4ff" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          </div>
+          <h3>Video & Media Production</h3>
+          <p>High-end promotional content designed to dynamically showcase products and services.</p>
+          <ul class="service-details">
+            <li>Promotional videos & animated explainers</li>
+            <li>Social media reels & motion graphics</li>
+            <li>Advertisement production</li>
+          </ul>
+        </div>
+
+        <div class="service-card reveal stagger-7">
+          <span class="service-number">07</span>
+          <div class="service-icon blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a5af5" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </div>
+          <h3>SEO & AI Optimization</h3>
+          <p>Comprehensive search visibility across legacy search engines and AI discovery tools.</p>
+          <ul class="service-details">
+            <li>Technical SEO audits & implementation</li>
+            <li>AI search optimization (next-gen)</li>
+            <li>Content strategy & analytics</li>
+          </ul>
+        </div>
+
+        <div class="service-card reveal stagger-8">
+          <span class="service-number">08</span>
+          <div class="service-icon purple">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7c5ce7" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </div>
+          <h3>Digital Marketing</h3>
+          <p>Hyper-targeted campaigns to scale digital customer acquisition and generate leads.</p>
+          <ul class="service-details">
+            <li>Google Ads & Meta Ads campaigns</li>
+            <li>Performance marketing & analytics</li>
+            <li>Lead generation & conversion funnels</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="float-shape ring" style="width:160px;height:160px;top:8%;right:3%;opacity:0.15" data-speed="0.08"></div>
+    <div class="float-shape dot" style="width:14px;height:14px;bottom:15%;left:5%;opacity:0.25" data-speed="0.22"></div>
+  </section>
+
+  <!-- ====== Why Choose Us (Dark Section) ====== -->
+  <section id="why-us">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">The Difference</span>
+        <h2>Why Choose Hyperzen</h2>
+        <p>We don't just build products — we engineer digital ecosystems designed to evolve with your business.</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-list">
+          <div class="why-item reveal stagger-1">
+            <div class="check-icon">✓</div>
+            <div>
+              <h4>Innovative & Future-Ready</h4>
+              <p>Solutions built on emerging technologies that keep you ahead of the curve.</p>
+            </div>
+          </div>
+          <div class="why-item reveal stagger-2">
+            <div class="check-icon">✓</div>
+            <div>
+              <h4>Affordable & Scalable</h4>
+              <p>Enterprise-grade development services accessible to startups and growing businesses.</p>
+            </div>
+          </div>
+          <div class="why-item reveal stagger-3">
+            <div class="check-icon">✓</div>
+            <div>
+              <h4>Creative Technical Team</h4>
+              <p>Experienced engineers and designers combining creativity with precision engineering.</p>
+            </div>
+          </div>
+          <div class="why-item reveal stagger-4">
+            <div class="check-icon">✓</div>
+            <div>
+              <h4>End-to-End Transformation</h4>
+              <p>Complete digital transformation from strategy through deployment and beyond.</p>
+            </div>
+          </div>
+          <div class="why-item reveal stagger-5">
+            <div class="check-icon">✓</div>
+            <div>
+              <h4>Fast Delivery & Quality</h4>
+              <p>Rapid development cycles with rigorous quality assurance at every stage.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-right stagger-3">
+          <div class="objectives-card">
+            <h3 class="gradient-text">Business Objectives</h3>
+            <div class="objective-item">
+              <span class="obj-num">1</span>
+              <p>Expand globally in AI and SaaS sectors with cutting-edge innovation.</p>
+            </div>
+            <div class="objective-item">
+              <span class="obj-num">2</span>
+              <p>Build innovative digital products that transform startups and enterprises.</p>
+            </div>
+            <div class="objective-item">
+              <span class="obj-num">3</span>
+              <p>Become a trusted technology partner recognized worldwide.</p>
+            </div>
+            <div class="objective-item">
+              <span class="obj-num">4</span>
+              <p>Deliver automation-driven solutions that simplify business operations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Industries Section ====== -->
+  <section id="industries">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Sectors</span>
+        <h2>Target Industries</h2>
+        <p>Every solution is structurally customized to drive digital transformation across key industry verticals.</p>
+      </div>
+
+      <div class="industries-grid">
+        <div class="industry-chip reveal stagger-1">
+          <span class="ind-icon">🚀</span>
+          <span>Startups</span>
+        </div>
+        <div class="industry-chip reveal stagger-2">
+          <span class="ind-icon">🛒</span>
+          <span>E-Commerce</span>
+        </div>
+        <div class="industry-chip reveal stagger-3">
+          <span class="ind-icon">🏥</span>
+          <span>Healthcare</span>
+        </div>
+        <div class="industry-chip reveal stagger-4">
+          <span class="ind-icon">🎓</span>
+          <span>Education</span>
+        </div>
+        <div class="industry-chip reveal stagger-5">
+          <span class="ind-icon">🏠</span>
+          <span>Real Estate</span>
+        </div>
+        <div class="industry-chip reveal stagger-6">
+          <span class="ind-icon">💰</span>
+          <span>Finance</span>
+        </div>
+        <div class="industry-chip reveal stagger-7">
+          <span class="ind-icon">🚛</span>
+          <span>Logistics</span>
+        </div>
+        <div class="industry-chip reveal stagger-8">
+          <span class="ind-icon">🏨</span>
+          <span>Hospitality</span>
+        </div>
+        <div class="industry-chip reveal stagger-9">
+          <span class="ind-icon">🏬</span>
+          <span>Retail</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="float-shape ring" style="width:120px;height:120px;top:15%;left:6%;opacity:0.12" data-speed="0.14"></div>
+  </section>
+
+  <!-- ====== Testimonials Showcase ====== -->
+  <section id="testimonials" class="testimonials-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Success Stories</span>
+        <h2>Client Impact</h2>
+        <p>Discover how we help startups, businesses, and enterprises scale with future-ready digital products.</p>
+      </div>
+
+      <div class="showcase-container reveal">
+        <!-- Left Side: Interactive Client Selector List -->
+        <div class="showcase-selector">
+          <button class="selector-item active start-project-btn-hover" data-index="0">
+            <div class="selector-avatar grad-1">ER</div>
+            <div class="selector-meta">
+              <h4>Elena Rostova</h4>
+              <span>NexusFlow</span>
+            </div>
+            <div class="selector-arrow">➔</div>
+          </button>
+          
+          <button class="selector-item start-project-btn-hover" data-index="1">
+            <div class="selector-avatar grad-2">MV</div>
+            <div class="selector-meta">
+              <h4>Marcus Vance</h4>
+              <span>Aether Systems</span>
+            </div>
+            <div class="selector-arrow">➔</div>
+          </button>
+
+          <button class="selector-item start-project-btn-hover" data-index="2">
+            <div class="selector-avatar grad-3">ST</div>
+            <div class="selector-meta">
+              <h4>Sora Takahashi</h4>
+              <span>Hana E-Commerce</span>
+            </div>
+            <div class="selector-arrow">➔</div>
+          </button>
+        </div>
+
+        <!-- Right Side: Beautiful Testimonial Display Card -->
+        <div class="showcase-display">
+          <div class="display-glow-bg grad-1" id="showcase-glow"></div>
+          
+          <div class="showcase-card" id="showcase-card">
+            <div class="quote-mark">“</div>
+            <div class="card-stars">★★★★★</div>
+            
+            <p class="card-text" id="showcase-text">
+              "Zora Hyperzen transformed our product vision into a jaw-dropping WebGL experience. Their automation solutions halved our onboarding workflow time. A world-class team!"
+            </p>
+            
+            <div class="card-author">
+              <h4 id="showcase-name">Elena Rostova</h4>
+              <span id="showcase-role">Co-founder & CTO, NexusFlow</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Decorative floating shapes behind cards -->
+    <div class="float-shape ring" style="width:220px;height:220px;top:10%;right:8%;opacity:0.08" data-speed="0.12"></div>
+    <div class="float-shape dot" style="width:8px;height:8px;bottom:15%;left:10%;opacity:0.15" data-speed="0.16"></div>
+  </section>
+
+  <!-- ====== CTA Section ====== -->
+  <section id="cta">
+    <div class="container">
+      <div class="cta-wrapper reveal-scale">
+        <span class="section-label" style="color:var(--accent)">Let's Build Together</span>
+        <h2>Ready to Build Something<br/>Extraordinary?</h2>
+        <p>Let's transform your vision into a scalable, high-performance digital product that drives real business growth.</p>
+        <div class="hero-buttons">
+          <a href="javascript:void(0)" class="btn-primary start-project-btn">
+            Start Your Project
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#services" class="btn-secondary">View Services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Footer ====== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#hero" class="nav-logo" style="color:white">Hyperzen</a>
+          <p>A technology-driven innovation company empowering businesses through advanced technology, AI, and creative digital transformation solutions.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="LinkedIn">in</a>
+            <a href="#" aria-label="Twitter">𝕏</a>
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="GitHub">GH</a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Web Development</a></li>
+            <li><a href="#services">AI Automation</a></li>
+            <li><a href="#services">SaaS Products</a></li>
+            <li><a href="#services">Machine Learning</a></li>
+            <li><a href="#services">Digital Marketing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#values">Core Values</a></li>
+            <li><a href="#why-us">Why Choose Us</a></li>
+            <li><a href="#industries">Industries</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="mailto:zorahyperzen@gmail.com">zorahyperzen@gmail.com</a></li>
+            <li><a href="#cta">Get Started</a></li>
+            <li><a href="#services">Request a Demo</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Zora Hyperzen Innovation Pvt Ltd. All rights reserved.</p>
+        <p>Engineered with precision ⚡</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====== Start Project Modal ====== -->
+  <div class="project-modal-overlay" id="project-modal">
+    <div class="project-modal">
+      <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      
+      <div class="modal-content-wrapper">
+        <div class="modal-form-header">
+          <span class="section-label">Start Your Journey</span>
+          <h2>Let's Build Something Great</h2>
+          <p>Fill out the form below, and our engineering team will get back to you within 24 hours.</p>
+        </div>
+
+        <form id="project-start-form" action="https://api.web3forms.com/submit" method="POST">
+          <!-- Web3Forms Configuration Options -->
+          <input type="hidden" name="access_key" value="40a122eb-a6cc-45cf-910f-3a833c2bd0c3">
+          <input type="hidden" name="subject" value="New Project Request — Zora Hyperzen">
+          <input type="hidden" name="from_name" value="Zora Hyperzen Innovation">
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="form-name">Full Name *</label>
+              <input type="text" id="form-name" name="name" required placeholder="John Doe">
+            </div>
+
+            <div class="form-group">
+              <label for="form-email">Email Address *</label>
+              <input type="email" id="form-email" name="email" required placeholder="john@example.com">
+            </div>
+            
+            <div class="form-group full-width">
+              <label for="form-company">Company Name</label>
+              <input type="text" id="form-company" name="company" placeholder="Acme Corp (Optional)">
+            </div>
+
+            <div class="form-group full-width">
+              <label>Services Needed *</label>
+              <div class="service-chips">
+                <div class="service-chip" data-value="Web Development">Web Application</div>
+                <div class="service-chip" data-value="AI Automation">AI & Automation</div>
+                <div class="service-chip" data-value="SaaS Product">SaaS Products</div>
+                <div class="service-chip" data-value="UI/UX Design">UI/UX Design</div>
+                <div class="service-chip" data-value="Machine Learning">Machine Learning</div>
+                <div class="service-chip" data-value="Digital Marketing">Digital Marketing</div>
+              </div>
+              <!-- Hidden input to store selected services as comma-separated values -->
+              <input type="hidden" id="form-services" name="services" required value="">
+            </div>
+
+            <div class="form-group full-width">
+              <label>Project Budget *</label>
+              <div class="budget-options">
+                <label class="budget-option">
+                  <input type="radio" name="budget" value="Under $5k" checked>
+                  <span>Under $5K</span>
+                </label>
+                <label class="budget-option">
+                  <input type="radio" name="budget" value="$5k - $15k">
+                  <span>$5K - $15K</span>
+                </label>
+                <label class="budget-option">
+                  <input type="radio" name="budget" value="$15k - $50k">
+                  <span>$15K - $50K</span>
+                </label>
+                <label class="budget-option">
+                  <input type="radio" name="budget" value="$50k+">
+                  <span>$50K+</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="form-message">Project Details *</label>
+              <textarea id="form-message" name="message" required rows="4" placeholder="Describe your project, objectives, required features, and any details that can help us understand your vision..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary form-submit-btn">
+            Send Inquiry
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </form>
+        
+        <!-- Beautiful success state box -->
+        <div class="form-success-state" id="form-success-card" style="display: none;">
+          <div class="success-icon">✓</div>
+          <h3>Inquiry Sent Successfully!</h3>
+          <p>Thank you for reaching out to Zora Hyperzen Innovation. Our tech experts are reviewing your requirements and will contact you via email within 24 hours to schedule a discovery call.</p>
+          <button class="btn-primary success-close-btn" id="success-close">Back to Site</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== Scripts ====== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="scene.js"></script>
+  <script src="main.js"></script>
+
+</body>
+</html>
